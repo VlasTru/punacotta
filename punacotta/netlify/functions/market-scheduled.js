@@ -1,5 +1,5 @@
 // netlify/functions/market-scheduled.js
-// Runs every 5 minutes. Asks the API to post the daily "items without a marketplace category" reminder
+// Runs at :05 and :35 every hour (see netlify.toml). Asks the API to post the daily "items without a marketplace category" reminder
 // for every restaurant that opened at least 5 minutes ago today and has not had it yet.
 import { createHash } from 'crypto'
 

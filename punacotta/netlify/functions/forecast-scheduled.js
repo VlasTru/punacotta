@@ -1,5 +1,5 @@
 // netlify/functions/forecast-scheduled.js
-// Runs daily at 08:00 UTC via Netlify scheduled functions (roster automation lives in roster-scheduled.js, hourly)
+// Runs daily at 08:05 UTC via Netlify scheduled functions (roster automation lives in roster-scheduled.js, hourly)
 import pg from 'pg'
 
 const { Pool } = pg

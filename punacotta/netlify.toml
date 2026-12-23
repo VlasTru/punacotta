@@ -10,16 +10,19 @@
   node_bundler  = "esbuild"
 
 [functions."forecast-scheduled"]
-  schedule = "0 8 * * *"
+  schedule = "5 8 * * *"
 
 [functions."roster-scheduled"]
-  schedule = "0 * * * *"
+  schedule = "5 * * * *"
 
 [functions."stock-scheduled"]
-  schedule = "0 * * * *"
+  schedule = "5 * * * *"
 
+# All scheduled jobs run at :05 (the market reminder also at :35), so the database wakes
+# at most twice an hour. Neon's free plan only sleeps after 5 idle minutes: a job every
+# 5 minutes kept it awake around the clock and used up the monthly compute.
 [functions."market-scheduled"]
-  schedule = "*/5 * * * *"
+  schedule = "5,35 * * * *"
 
 # API functions — must come before SPA catch-all
 [[redirects]]

@@ -1,5 +1,5 @@
 // netlify/functions/roster-scheduled.js
-// Runs hourly. Roster automation in each restaurant's OWN time zone (schedule.timezone):
+// Runs hourly at :05. Roster automation in each restaurant's OWN time zone (schedule.timezone):
 //   - reminder emails to staff who have not posted slots: once a day, at 09:00 local time
 //   - auto-approve + auto-clone: in the last hour before closing on the restaurant's last working day
 // Both steps are safe to repeat: approval only touches a roster that is still 'published', and a clone

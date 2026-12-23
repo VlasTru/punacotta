@@ -1,5 +1,5 @@
 // netlify/functions/stock-scheduled.js
-// Runs hourly. Asks the API to run the daily stock job (automatic wastage of expired products +
+// Runs hourly at :05. Asks the API to run the daily stock job (automatic wastage of expired products +
 // notification refresh) for every restaurant whose work day has started and which has not run today.
 import { createHash } from 'crypto'
 

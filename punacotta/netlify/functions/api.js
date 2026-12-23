@@ -227,7 +227,7 @@ async function unassignedMarketItems(ownerUid) {
   return (await dbq(`SELECT r.name FROM recipe r WHERE r.owner_uid=$1 AND r.deleted=false
     AND NOT EXISTS (SELECT 1 FROM recipe_market_category x WHERE x.rid=r.rid) ORDER BY lower(r.name)`, [ownerUid])).map(r => r.name)
 }
-// Called every 5 minutes: on a working day, 5 minutes after the restaurant opens, once per day
+// Called at :05 and :35: on a working day, once the restaurant has been open 5 minutes, once per day
 async function runMarketDailyJob(now = Date.now()) {
   const owners = await dbq(`SELECT uid, schedule FROM "user" WHERE is_manufacturer=true AND employer_uid IS NULL AND deleted_at IS NULL`)
   for (const o of owners) {
@@ -1613,7 +1613,7 @@ async function route(method, segments, body, headers, event) {
     }
   }
 
-  // Called every 5 minutes by market-scheduled.js (same token as the stock job)
+  // Called at :05 and :35 by market-scheduled.js (same token as the stock job)
   if (r0 === 'cron' && r1 === 'market-daily' && method === 'POST') {
     const { createHash } = await import('crypto')
     const want = createHash('sha256').update(String(process.env.NETLIFY_DATABASE_URL || process.env.DATABASE_URL || '')).digest('hex')
